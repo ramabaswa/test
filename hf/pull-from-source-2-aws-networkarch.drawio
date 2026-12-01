@@ -1,0 +1,708 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram id="9TIPBybqJfSHvsHIDC_z" name="Page-1">
+    <mxGraphModel dx="2048" dy="2438" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fontStyle=1;fontColor=#102A43;" value="PULL FROM SOURCE 2 — AWS Network Architecture (Enterprise MSK, Vendor-Initiated Polling)" vertex="1">
+          <mxGeometry height="45" width="2250" x="-790" y="-1070" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#536B7D;" value="Private connectivity only: no public brokers. The vendor environment is drawn hosting-neutral (on-premises, other cloud or AWS; unconfirmed). Vendor-initiated Kafka fetches reach MSK through ONE selected path per vendor: A) MSK managed multi-VPC private connectivity (needs a vendor AWS account and VPC), B) enterprise Kafka proxy + NLB + VPC endpoint service (needs a vendor AWS VPC), or C) VPN / Direct Connect via Transit Gateway (any hosting). CIDRs, names and domains are illustrative placeholders. Vendor Kafka client, authentication method and checkpoint capability require vendor confirmation." vertex="1">
+          <mxGeometry height="50" width="2250" x="-788" y="-1023" as="geometry" />
+        </mxCell>
+        <mxCell id="zR" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#6c8ebf;fillColor=#F4F6FC;strokeWidth=2;dashed=1;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=13;container=1;collapsible=0;recursiveResize=0;" value="AWS REGION — one Region for Option A (multi-VPC private connectivity works within a single Region)" vertex="1">
+          <mxGeometry height="1010" width="1360" x="-450" y="-918" as="geometry" />
+        </mxCell>
+        <mxCell id="zHub" parent="zR" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;strokeWidth=2;dashed=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="ENTERPRISE NETWORK HUB ACCOUNT" vertex="1">
+          <mxGeometry height="650" width="330" x="20" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="tgw" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFE7FF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;arcSize=5;" value="&lt;b&gt;AWS Transit Gateway&lt;/b&gt;&lt;br&gt;Attachments: integration VPC, MSK VPC, enterprise DX/VPN, vendor VPN&lt;br&gt;Separate route tables: source, kafka-service, vendor-vpn&lt;br&gt;No vendor-to-vendor route propagation" vertex="1">
+          <mxGeometry height="110" width="300" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_tgw" parent="zHub" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.transit_gateway;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="vpn" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCC99;strokeColor=#EA580C;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;OPTION C — Vendor VPN / Direct Connect attachment&lt;/b&gt;&lt;br&gt;Dedicated attachment and route table&lt;br&gt;Routes only to NLB/proxy or approved broker ranges" vertex="1">
+          <mxGeometry height="110" width="240" x="80" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vpn" parent="zHub" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.site_to_site_vpn;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="90" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="r53" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Route 53 Resolver endpoints&lt;/b&gt;&lt;br&gt;Hybrid DNS for broker and proxy names&lt;br&gt;Test resolution from every vendor network" vertex="1">
+          <mxGeometry height="70" width="300" x="16" y="313" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_r53" parent="zHub" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="24" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#536B7D;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;dashed=1;" value="&lt;b&gt;Optional inspection layer&lt;/b&gt;&lt;br&gt;Network Firewall or inspection VPC (Palo Alto or AWS) if enterprise standards require it" vertex="1">
+          <mxGeometry height="60" width="300" x="16" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_fw" parent="zHub" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.network_firewall;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="24" y="403" as="geometry" />
+        </mxCell>
+        <mxCell id="hubNote" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=11;fontColor=#795C21;align=center;verticalAlign=middle;spacing=6;" value="TGW and VPN paths need non-overlapping CIDRs. PrivateLink paths (Options A and B) tolerate overlapping vendor CIDRs." vertex="1">
+          <mxGeometry height="70" width="300" x="16" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="hubLog" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#536B7D;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="TGW flow logs and VPC Flow Logs to central log account (forward to Splunk)" vertex="1">
+          <mxGeometry height="80" width="300" x="16" y="544" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_hubLog" parent="zHub" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="24" y="563" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="zHub" source="vpn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=1.5;endArrow=open;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="tgw" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245" y="295" />
+              <mxPoint x="245" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zInt" parent="zR" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;dashed=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="ENTERPRISE INTEGRATION VPC — 10.20.0.0/20 (no internet gateway)" vertex="1">
+          <mxGeometry height="325" width="492" x="408" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="iA" parent="zInt" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#99CCFF;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Private subnet integration-a&lt;/b&gt;&lt;br&gt;10.20.1.0/24, AZ a&lt;br&gt;Capture connector and event builder tasks" vertex="1">
+          <mxGeometry height="130" width="170" x="41" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_iA" parent="iA" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="122" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="iB" parent="zInt" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#82b366;fillColor=#d5e8d4;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;opacity=60;opacityGroup=1;perimeterSpacing=3;" value="&lt;b&gt;Private subnet integration-b&lt;/b&gt;&lt;br&gt;10.20.2.0/24, AZ b&lt;br&gt;Producer tasks (IAM-authenticated)" vertex="1">
+          <mxGeometry height="130" width="155" x="325" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_iB" parent="iB" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="114" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="iEP" parent="zInt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#147EB4;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;VPC endpoints&lt;/b&gt;&lt;br&gt;Interface: STS, Secrets Manager, KMS, CloudWatch Logs, schema registry. Gateway: S3 if used." vertex="1">
+          <mxGeometry height="60" width="440" x="34" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_iEP" parent="zInt" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoints;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="52" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="iSG" parent="zInt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CD2264;strokeWidth=2;fontSize=11;fontColor=#7A1B3D;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;sg-integration and route table&lt;/b&gt;&lt;br&gt;Egress only to MSK listener, endpoints and approved source ranges. Routes to MSK VPC and on-premises via TGW. No 0.0.0.0/0 route." vertex="1">
+          <mxGeometry height="60" width="440" x="34" y="253" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="zInt" source="iA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0798B5;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;" target="iB" value="validate + project">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zSh" parent="zR" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#b85450;fillColor=#f8cecc;strokeWidth=2;dashed=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="ENTERPRISE SHARED SECURITY / OBSERVABILITY SERVICES" vertex="1">
+          <mxGeometry height="325" width="372" x="928" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="sCA" parent="zSh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;AWS Private CA + IAM Roles Anywhere&lt;/b&gt;&lt;br&gt;Trust anchor and profile (Option C certificates); one certificate subject per vendor workload; read-only role on its topics and groups" vertex="1">
+          <mxGeometry height="70" width="340" x="14" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_sCA" parent="zSh" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="22" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="sSec" parent="zSh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;KMS, Secrets Manager (CyberArk-integrated where used)&lt;/b&gt;&lt;br&gt;Certificate and secret lifecycle" vertex="1">
+          <mxGeometry height="50" width="340" x="14" y="131" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_sSec" parent="zSh" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.kms;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="22" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="sSch" parent="zSh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Schema registry&lt;/b&gt;&lt;br&gt;Contracts, compatibility gate" vertex="1">
+          <mxGeometry height="50" width="340" x="14" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_sSch" parent="zSh" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="22" y="197" as="geometry" />
+        </mxCell>
+        <mxCell id="sObs" parent="zSh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;CloudWatch, MSK metrics, alarms, CloudTrail&lt;/b&gt;&lt;br&gt;Forward PHI-safe logs to Splunk" vertex="1">
+          <mxGeometry height="50" width="340" x="14" y="249" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_sObs" parent="zSh" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="22" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="zMsk" parent="zR" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#F0FFA5;fillColor=#fff2cc;strokeWidth=2;dashed=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="ENTERPRISE MSK VPC — 10.30.0.0/20 — MSK PROVISIONED, 3 AVAILABILITY ZONES" vertex="1">
+          <mxGeometry height="585" width="920" x="380" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="mA" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#000000;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;dashed=1;dashPattern=8 8;perimeterSpacing=3;" value="&lt;b&gt;Private subnet msk-a&lt;/b&gt;&lt;br&gt;10.30.1.0/24, AZ a&lt;br&gt;Broker ENI and storage" vertex="1">
+          <mxGeometry height="60" width="280" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_mA" parent="mA" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_kafka;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="pA" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Proxy subnet a (Option B)&lt;/b&gt;&lt;br&gt;10.30.11.0/24&lt;br&gt;Kafka proxy instance, Auto Scaling" vertex="1">
+          <mxGeometry height="60" width="280" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_pA" parent="pA" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="mB" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#FFCC99;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Private subnet msk-b&lt;/b&gt;&lt;br&gt;10.30.2.0/24, AZ b&lt;br&gt;Broker ENI and storage" vertex="1">
+          <mxGeometry height="70" width="280" x="320" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_mB" parent="mB" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_kafka;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="pB" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Proxy subnet b (Option B)&lt;/b&gt;&lt;br&gt;10.30.12.0/24&lt;br&gt;Kafka proxy instance, Auto Scaling" vertex="1">
+          <mxGeometry height="60" width="280" x="20" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_pB" parent="pB" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="mC" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Private subnet msk-c&lt;/b&gt;&lt;br&gt;10.30.3.0/24, AZ c&lt;br&gt;Broker ENI and storage" vertex="1">
+          <mxGeometry height="70" width="280" x="620" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_mC" parent="mC" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_kafka;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="pC" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Proxy subnet c (Option B)&lt;/b&gt;&lt;br&gt;10.30.13.0/24&lt;br&gt;Kafka proxy instance, Auto Scaling" vertex="1">
+          <mxGeometry height="60" width="280" x="620" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_pC" parent="pC" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="nlb" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F2;strokeColor=#EA580C;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Internal Network Load Balancer (Options B and C)&lt;/b&gt;&lt;br&gt;Spans the three proxy subnets; TLS passthrough or termination per proxy design&lt;br&gt;Single vendor-facing hostname and port" vertex="1">
+          <mxGeometry height="80" width="440" x="20" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_nlb" parent="zMsk" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.network_load_balancer;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="299" as="geometry" />
+        </mxCell>
+        <mxCell id="es" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F2;strokeColor=#EA580C;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;VPC endpoint service (PrivateLink) on the NLB&lt;/b&gt;&lt;br&gt;Allowlisted vendor principals; acceptance required&lt;br&gt;For vendors consuming from an AWS VPC (Option B)" vertex="1">
+          <mxGeometry height="70" width="324" x="584" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_es" parent="zMsk" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoints;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="590" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="mvpc" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2FAF3;strokeColor=#248814;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;OPTION A — MSK multi-VPC private connectivity&lt;/b&gt;&lt;br&gt;MSK-managed PrivateLink and listeners per broker&lt;br&gt;Cluster policy authorizes the vendor account; IAM, TLS or SCRAM auth scheme enabled on the cluster" vertex="1">
+          <mxGeometry height="60" width="440" x="20" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_mvpc" parent="zMsk" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_kafka;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="377" as="geometry" />
+        </mxCell>
+        <mxCell id="r53p" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Route 53 private hosted zone&lt;/b&gt;&lt;br&gt;kafka.enterprise.example (placeholder)&lt;br&gt;Records to the NLB; CA-issued certificates for the proxy" vertex="1">
+          <mxGeometry height="70" width="324" x="584" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_r53p" parent="zMsk" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="600" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="sg" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CD2264;strokeWidth=2;fontSize=11;fontColor=#7A1B3D;align=left;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Security groups and routes&lt;/b&gt;&lt;br&gt;sg-msk: inbound to the selected listener only from sg-integration, sg-proxy and approved TGW or managed-connection sources. No inbound from 0.0.0.0/0. Vendors never reach brokers directly outside the chosen option." vertex="1">
+          <mxGeometry height="65" width="440" x="460" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="ports" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=11;fontColor=#795C21;align=left;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Listener ports (confirm for your auth type and path)&lt;/b&gt;&lt;br&gt;In-VPC IAM clients typically use 9098; multi-VPC private connectivity uses its own listener port range; the proxy or NLB port is chosen by you (the AWS proxy example uses 9000). Do not copy one port across options." vertex="1">
+          <mxGeometry height="65" width="440" x="10" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="cfg" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#536B7D;strokeWidth=2;fontSize=10;fontColor=#102A43;align=center;verticalAlign=middle;spacing=6;" value="MSK: TLS in transit, KMS at rest, per-vendor topic/group permissions, retention sized to contracted recovery window, quotas, broker logs on" vertex="1">
+          <mxGeometry height="40" width="880" x="20" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="zMsk" source="es" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="nlb" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="zMsk" source="nlb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;entryX=0.517;entryY=0.975;entryDx=0;entryDy=0;entryPerimeter=0;" target="pB" value="">
+          <mxGeometry relative="1" x="-0.2624" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="350" />
+              <mxPoint x="164.8" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="zMsk" source="pB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;" target="mB" value="proxy to MSK (IAM)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="zMsk" source="mvpc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#248814;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="mB" value="">
+          <mxGeometry relative="1" x="-0.4593" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="397" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="zR" source="tgw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0798B5;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;" target="iA" value="source &lt;br&gt;route &lt;br&gt;table">
+          <mxGeometry relative="1" x="-0.36" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="zR" source="iB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0798B5;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;" target="mB" value="2 IAM-auth publish (data)">
+          <mxGeometry relative="1" x="0.6084" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="910" y="160" />
+              <mxPoint x="910" y="520" />
+              <mxPoint x="840" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="zR" source="sg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#536B7D;strokeWidth=1;endArrow=open;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="sObs" value="metrics / logs">
+          <mxGeometry relative="1" x="-0.719" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1430" y="902.5" />
+              <mxPoint x="1430" y="319" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zVN" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_corporate_data_center;strokeColor=#7C3AED;fillColor=#FEF5F3;strokeWidth=2;dashed=1;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="VENDOR ENVIRONMENT — HOSTING UNCONFIRMED (on-premises, other cloud or AWS)" vertex="1">
+          <mxGeometry height="848" width="620" x="1020" y="-918" as="geometry" />
+        </mxCell>
+        <mxCell id="vcons" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Vendor Kafka consumer&lt;/b&gt;&lt;br&gt;Dedicated consumer group per application, use case and environment&lt;br&gt;Initiates every fetch; bounded batches and backpressure" vertex="1">
+          <mxGeometry height="80" width="520" x="70" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vcons" parent="zVN" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#232F3E;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.traditional_server;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="vCert" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Workload certificate and signing helper (non-AWS clients, Option C)&lt;/b&gt;&lt;br&gt;Calls IAM Roles Anywhere for temporary credentials. Confirm the approved API egress path to the Roles Anywhere and STS endpoints." vertex="1">
+          <mxGeometry height="80" width="520" x="70" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vCert" parent="zVN" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.certificate_manager;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="vNote" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=10;fontColor=#795C21;align=center;verticalAlign=middle;spacing=6;" value="Hosting unconfirmed. Options A and B need an AWS account and VPC on the vendor side; Option C works from any hosting. Pick ONE per vendor." vertex="1">
+          <mxGeometry height="45" width="520" x="70" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="vGW" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Option C: vendor VPN / Direct Connect gateway (any hosting)&lt;/b&gt;&lt;br&gt;IPsec tunnels, BGP; non-overlapping CIDR with enterprise routes" vertex="1">
+          <mxGeometry height="70" width="520" x="70" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vGW" parent="zVN" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.customer_gateway;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="313" as="geometry" />
+        </mxCell>
+        <mxCell id="vA" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2FAF3;strokeColor=#248814;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Option A: MSK managed VPC connection (consumer in AWS only)&lt;/b&gt;&lt;br&gt;Created by the authorized vendor principal against the cluster ARN, same Region; ENIs per AZ" vertex="1">
+          <mxGeometry height="70" width="520" x="70" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vA" parent="zVN" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoints;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="vB" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F2;strokeColor=#EA580C;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Option B: interface VPC endpoint (AWS VPC required)&lt;/b&gt;&lt;br&gt;Targets the enterprise endpoint service; private DNS or custom zone for the proxy hostname; Region support to confirm" vertex="1">
+          <mxGeometry height="70" width="520" x="70" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vB" parent="zVN" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoints;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="473" as="geometry" />
+        </mxCell>
+        <mxCell id="vDNS" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CD2264;strokeWidth=2;fontSize=11;fontColor=#7A1B3D;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Vendor DNS, trust and egress&lt;/b&gt;&lt;br&gt;Resolve bootstrap/broker or proxy names; trust the enterprise CA for the proxy certificate (Option B); egress only to the selected path; no public Kafka path" vertex="1">
+          <mxGeometry height="70" width="520" x="70" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="vEng" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Vendor-owned processing and state (all hosting and options)&lt;/b&gt;&lt;br&gt;Validate and deduplicate (schema, event ID, entity version)&lt;br&gt;Calculate delta against vendor state&lt;br&gt;Synchronize targets idempotently&lt;br&gt;Persist business-applied state&lt;br&gt;Own last successful position: Kafka consumer-group offsets (stored in Kafka) or an external per-partition checkpoint&lt;br&gt;Commit or persist the position only after the agreed durable milestone" vertex="1">
+          <mxGeometry height="130" width="520" x="70" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="vBnd" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=11;fontColor=#795C21;align=left;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Vendor obligations (to confirm)&lt;/b&gt;&lt;br&gt;Kafka client version and auth method; certificate rotation; reconciliation reporting; recovery procedure and replay request process" vertex="1">
+          <mxGeometry height="50" width="520" x="70" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="zVN" source="vcons" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=1.5;endArrow=open;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="vGW" value="3C">
+          <mxGeometry relative="1" x="0.0558" as="geometry">
+            <Array as="points">
+              <mxPoint x="18" y="95" />
+              <mxPoint x="18" y="322.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="zVN" source="vcons" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#248814;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="vA" value="3A">
+          <mxGeometry relative="1" x="0.0487" as="geometry">
+            <Array as="points">
+              <mxPoint x="34" y="95" />
+              <mxPoint x="34" y="402.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="zVN" source="vcons" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="vB" value="3B">
+          <mxGeometry relative="1" x="0.0433" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="95" />
+              <mxPoint x="50" y="482.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="zVN" source="vcons" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0798B5;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="vEng" value="records &lt;br&gt;received &lt;br&gt;(data)">
+          <mxGeometry relative="1" x="0.0979" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="95" />
+              <mxPoint x="650" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="vA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#248814;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="mvpc" value="3A poll via &lt;br&gt;PrivateLink &lt;br&gt;(vendor-initiated)">
+          <mxGeometry relative="1" x="-0.1003" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="950" y="-498" />
+              <mxPoint x="950" y="-91" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="vB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="es" value="3B poll via&lt;br&gt;PrivateLink">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="-418" />
+              <mxPoint x="1000" y="-258" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="vGW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="vpn" value="3C poll via &lt;br&gt;VPN / DX">
+          <mxGeometry relative="1" x="-0.6184" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="990" y="-578" />
+              <mxPoint x="990" y="-950" />
+              <mxPoint x="-470" y="-950" />
+              <mxPoint x="-470" y="-633" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="vCert" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#536B7D;strokeWidth=1.5;endArrow=open;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="sCA" value="temporary credentials via Roles&lt;br&gt;Anywhere endpoint (identity)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#536B7D;strokeWidth=2;fontSize=13;fontColor=#102A43;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;Legend and flow&lt;/b&gt;&lt;br&gt;Solid teal: event data or publication. Dashed green/orange/purple: vendor-initiated poll path for Option A / B / C. Dashed gray: identity or telemetry.&lt;br&gt;1 Capture and projection: source change reaches integration tasks over the enterprise path.&lt;br&gt;2 Publication: integration producer writes authorized records to retained MSK topics, independent of vendor readiness.&lt;br&gt;3 Poll: vendor consumer fetches over exactly one selected option and commits its own position after durable milestone.&lt;br&gt;Enterprise owns publication correctness, access, schema, retention and recovery contract; vendor owns delta, checkpoint and target sync." vertex="1">
+          <mxGeometry height="110" width="948" x="-450" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="sel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=12;fontColor=#795C21;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;Option selection (validate with AWS documentation)&lt;/b&gt;&lt;br&gt;A: Consumer in AWS (vendor account and VPC), same Region, Kafka 2.7.1+ clients, vendor creates a managed VPC connection; cluster policy and auth scheme must be enabled.&lt;br&gt;B: Consumer reaches an interface VPC endpoint in an AWS VPC when A does not fit (custom domain, proxy). Kafka returns broker addresses to clients, so the proxy or NLB must make every broker address&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;span style=&quot;background-color: transparent; color: light-dark(rgb(121, 92, 33), rgb(180, 155, 104));&quot;&gt;resolvable (per-broker listeners or proxy mapping); extra listeners are needed when brokers are added.&lt;/span&gt;&lt;div&gt;C: VPN/Direct Connect via TGW from any hosting; needs non-overlapping CIDRs and hybrid DNS. For IAM auth outside AWS, IAM Roles Anywhere supplies temporary credentials instead of long-lived keys.&lt;br&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp;Not shown: MSK Connect (supports IAM or no auth only), cross-account relay for Pattern 1, DR Region.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="1120" x="520" y="102" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="NQWBWyLmipE_vTKnxLjX" name="Page-2">
+    <mxGraphModel dx="2783" dy="3373" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fontStyle=1;fontColor=#102A43;" value="PULL FROM SOURCE 2 — AWS Network Architecture (Enterprise MSK, Vendor-Initiated Polling)" vertex="1">
+          <mxGeometry height="45" width="2250" x="-790" y="-1070" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#536B7D;" value="Private connectivity only: no public brokers. The vendor environment is drawn hosting-neutral (on-premises, other cloud or AWS; unconfirmed). Vendor-initiated Kafka fetches reach MSK through ONE selected path per vendor: A) MSK managed multi-VPC private connectivity (needs a vendor AWS account and VPC), B) enterprise Kafka proxy + NLB + VPC endpoint service (needs a vendor AWS VPC), or C) Site-to-Site VPN via Transit Gateway (any hosting; Direct Connect not assumed). Kafka needs a TCP path: CloudFront or HTTPS gateways cannot carry the Kafka protocol. CIDRs, names and domains are illustrative placeholders. Vendor Kafka client, authentication method and checkpoint capability require vendor confirmation." vertex="1">
+          <mxGeometry height="50" width="2250" x="-788" y="-1023" as="geometry" />
+        </mxCell>
+        <mxCell id="zR" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;strokeWidth=2;dashed=1;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=13;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="AWS REGION — one Region for Option A (multi-VPC private connectivity works within a single Region)" vertex="1">
+          <mxGeometry height="1010" width="1317" x="-797" y="-918" as="geometry" />
+        </mxCell>
+        <mxCell id="zHub" parent="zR" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;strokeWidth=2;dashed=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="ENTERPRISE NETWORK HUB ACCOUNT" vertex="1">
+          <mxGeometry height="650" width="340" x="20" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="tgw" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFE7FF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;arcSize=5;" value="&lt;b&gt;AWS Transit Gateway&lt;/b&gt;&lt;br&gt;Attachments: integration VPC, MSK VPC, vendor VPN (Option C)&lt;br&gt;Separate route tables: source, kafka-service, vendor-vpn&lt;br&gt;No vendor-to-vendor route propagation" vertex="1">
+          <mxGeometry height="110" width="300" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_tgw" parent="zHub" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.transit_gateway;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="vpn" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCC99;strokeColor=#EA580C;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;OPTION C — Vendor Site-to-Site VPN attachment&lt;/b&gt;&lt;br&gt;Dedicated attachment and route table&lt;br&gt;Routes only to NLB/proxy or approved broker ranges" vertex="1">
+          <mxGeometry height="110" width="240" x="80" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vpn" parent="zHub" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.site_to_site_vpn;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="90" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="r53" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Route 53 Resolver endpoints (Option C only)&lt;/b&gt;&lt;br&gt;Hybrid DNS for broker and proxy names&lt;br&gt;Test resolution from every vendor network" vertex="1">
+          <mxGeometry height="70" width="300" x="16" y="313" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_r53" parent="zHub" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="24" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#536B7D;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;dashed=1;" value="&lt;b&gt;Optional inspection layer&lt;/b&gt;&lt;br&gt;Network Firewall or inspection VPC (Palo Alto or AWS) if enterprise standards require it" vertex="1">
+          <mxGeometry height="60" width="300" x="16" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_fw" parent="zHub" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.network_firewall;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="24" y="403" as="geometry" />
+        </mxCell>
+        <mxCell id="hubNote" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=11;fontColor=#795C21;align=center;verticalAlign=middle;spacing=6;" value="Option C (VPN) paths need non-overlapping CIDRs. PrivateLink paths (Options A and B) tolerate overlapping vendor CIDRs." vertex="1">
+          <mxGeometry height="70" width="300" x="16" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="hubLog" parent="zHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#536B7D;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="TGW flow logs and VPC Flow Logs to central log account (forward to Splunk)" vertex="1">
+          <mxGeometry height="80" width="300" x="16" y="553" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_hubLog" parent="zHub" style="fillColor=#E7157B;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="24" y="573" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="zHub" source="vpn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=1.5;endArrow=open;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="tgw" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245" y="295" />
+              <mxPoint x="245" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zInt" parent="zR" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;dashed=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="ENTERPRISE INTEGRATION VPC — 10.20.0.0/20 (no internet gateway)" vertex="1">
+          <mxGeometry height="335" width="520" x="380" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="iA" parent="zInt" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#99CCFF;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Private subnet integration-a&lt;/b&gt;&lt;br&gt;10.20.1.0/24, AZ a&lt;br&gt;Capture connector and event builder tasks" vertex="1">
+          <mxGeometry height="130" width="170" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_iA" parent="iA" style="fillColor=#ED7100;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="122" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="iB" parent="zInt" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#82b366;fillColor=#d5e8d4;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;opacity=60;opacityGroup=1;perimeterSpacing=3;" value="&lt;b&gt;Private subnet integration-b&lt;/b&gt;&lt;br&gt;10.20.2.0/24, AZ b&lt;br&gt;Producer tasks (IAM-authenticated)" vertex="1">
+          <mxGeometry height="130" width="170" x="330" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_iB" parent="iB" style="fillColor=#ED7100;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="114" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="iEP" parent="zInt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#147EB4;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;VPC endpoints&lt;/b&gt;&lt;br&gt;Interface: STS, Secrets Manager, KMS, CloudWatch Logs, schema registry. Gateway: S3 if used." vertex="1">
+          <mxGeometry height="60" width="480" x="20" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_iEP" parent="zInt" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoints;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="iSG" parent="zInt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CD2264;strokeWidth=2;fontSize=11;fontColor=#7A1B3D;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;sg-integration and route table&lt;/b&gt;&lt;br&gt;Egress only to MSK listener, endpoints and approved source ranges. Routes to MSK VPC via TGW. No 0.0.0.0/0 route." vertex="1">
+          <mxGeometry height="60" width="480" x="20" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="zInt" source="iA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0798B5;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;" target="iB" value="validate + project">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zSh" parent="zR" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#b85450;fillColor=#f8cecc;strokeWidth=2;dashed=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="ENTERPRISE SHARED SECURITY / OBSERVABILITY SERVICES" vertex="1">
+          <mxGeometry height="335" width="380" x="920" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="sCA" parent="zSh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;AWS Private CA + IAM Roles Anywhere&lt;/b&gt;&lt;br&gt;Trust anchor and profile (Option C certificates); one certificate subject per vendor workload; read-only role on its topics and groups" vertex="1">
+          <mxGeometry height="70" width="340" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_sCA" parent="zSh" style="fillColor=#DD344C;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="sSec" parent="zSh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;KMS, Secrets Manager (CyberArk-integrated where used)&lt;/b&gt;&lt;br&gt;Certificate and secret lifecycle" vertex="1">
+          <mxGeometry height="50" width="340" x="20" y="131" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_sSec" parent="zSh" style="fillColor=#DD344C;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.kms;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="sSch" parent="zSh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Schema registry&lt;/b&gt;&lt;br&gt;Contracts, compatibility gate" vertex="1">
+          <mxGeometry height="70" width="340" x="20" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_sSch" parent="zSh" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="sObs" parent="zSh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;CloudWatch, MSK metrics, alarms, CloudTrail&lt;/b&gt;&lt;br&gt;Forward PHI-safe logs to Splunk" vertex="1">
+          <mxGeometry height="50" width="340" x="20" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_sObs" parent="zSh" style="fillColor=#E7157B;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="zMsk" parent="zR" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#F0FFA5;fillColor=#fff2cc;strokeWidth=2;dashed=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="ENTERPRISE MSK VPC — 10.30.0.0/20 — MSK PROVISIONED, 3 AVAILABILITY ZONES" vertex="1">
+          <mxGeometry height="585" width="920" x="380" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="mA" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#000000;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;dashed=1;dashPattern=8 8;perimeterSpacing=3;" value="&lt;b&gt;Private subnet msk-a&lt;/b&gt;&lt;br&gt;10.30.1.0/24, AZ a&lt;br&gt;Broker ENI and storage" vertex="1">
+          <mxGeometry height="60" width="280" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_mA" parent="mA" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_kafka;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="pA" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Proxy subnet a (Option B)&lt;/b&gt;&lt;br&gt;10.30.11.0/24&lt;br&gt;Kafka proxy instance, Auto Scaling" vertex="1">
+          <mxGeometry height="60" width="280" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_pA" parent="pA" style="fillColor=#ED7100;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="mB" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#FFCC99;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Private subnet msk-b&lt;/b&gt;&lt;br&gt;10.30.2.0/24, AZ b&lt;br&gt;Broker ENI and storage" vertex="1">
+          <mxGeometry height="70" width="280" x="320" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_mB" parent="mB" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_kafka;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="pB" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Proxy subnet b (Option B)&lt;/b&gt;&lt;br&gt;10.30.12.0/24&lt;br&gt;Kafka proxy instance, Auto Scaling" vertex="1">
+          <mxGeometry height="60" width="280" x="20" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_pB" parent="pB" style="fillColor=#ED7100;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="mC" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Private subnet msk-c&lt;/b&gt;&lt;br&gt;10.30.3.0/24, AZ c&lt;br&gt;Broker ENI and storage" vertex="1">
+          <mxGeometry height="70" width="280" x="620" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_mC" parent="mC" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_kafka;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="pC" parent="zMsk" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EB4;fillColor=#E6F6F7;strokeWidth=2;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;fontSize=11;fontColor=#102A43;container=1;collapsible=0;recursiveResize=0;" value="&lt;b&gt;Proxy subnet c (Option B)&lt;/b&gt;&lt;br&gt;10.30.13.0/24&lt;br&gt;Kafka proxy instance, Auto Scaling" vertex="1">
+          <mxGeometry height="60" width="280" x="620" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_pC" parent="pC" style="fillColor=#ED7100;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="228" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="nlb" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F2;strokeColor=#EA580C;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Internal Network Load Balancer (Options B and C)&lt;/b&gt;&lt;br&gt;Spans the three proxy subnets; TLS passthrough or termination per proxy design&lt;br&gt;Single vendor-facing hostname and port" vertex="1">
+          <mxGeometry height="80" width="440" x="20" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_nlb" parent="zMsk" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.network_load_balancer;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="299" as="geometry" />
+        </mxCell>
+        <mxCell id="es" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F2;strokeColor=#EA580C;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;VPC endpoint service (PrivateLink) on the NLB&lt;/b&gt;&lt;br&gt;Allowlisted vendor principals; acceptance required&lt;br&gt;For vendors consuming from an AWS VPC (Option B)" vertex="1">
+          <mxGeometry height="70" width="324" x="584" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_es" parent="zMsk" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoints;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="590" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="mvpc" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2FAF3;strokeColor=#248814;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;OPTION A — MSK multi-VPC private connectivity&lt;/b&gt;&lt;br&gt;MSK-managed PrivateLink and listeners per broker&lt;br&gt;Cluster policy authorizes the vendor account; IAM, TLS or SCRAM auth scheme enabled on the cluster" vertex="1">
+          <mxGeometry height="60" width="440" x="20" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_mvpc" parent="zMsk" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_kafka;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="28" y="377" as="geometry" />
+        </mxCell>
+        <mxCell id="r53p" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Route 53 private hosted zone&lt;/b&gt;&lt;br&gt;kafka.enterprise.example (placeholder)&lt;br&gt;Records to the NLB; CA-issued certificates for the proxy" vertex="1">
+          <mxGeometry height="70" width="324" x="584" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_r53p" parent="zMsk" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="600" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="sg" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CD2264;strokeWidth=2;fontSize=11;fontColor=#7A1B3D;align=left;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Security groups and routes&lt;/b&gt;&lt;br&gt;sg-msk: inbound to the selected listener only from sg-integration, sg-proxy and approved TGW or managed-connection sources. No inbound from 0.0.0.0/0. Vendors never reach brokers directly outside the chosen option." vertex="1">
+          <mxGeometry height="65" width="440" x="460" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="ports" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=11;fontColor=#795C21;align=left;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Listener ports (confirm for your auth type and path)&lt;/b&gt;&lt;br&gt;In-VPC IAM clients typically use 9098; multi-VPC private connectivity uses its own listener port range; the proxy or NLB port is chosen by you (the AWS proxy example uses 9000). Do not copy one port across options." vertex="1">
+          <mxGeometry height="65" width="440" x="10" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="cfg" parent="zMsk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#536B7D;strokeWidth=2;fontSize=10;fontColor=#102A43;align=center;verticalAlign=middle;spacing=6;" value="MSK: TLS in transit, KMS at rest, per-vendor topic/group permissions, retention sized to contracted recovery window, quotas, broker logs on" vertex="1">
+          <mxGeometry height="40" width="880" x="20" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="zMsk" source="es" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="nlb" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="zMsk" source="nlb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;entryX=0.517;entryY=0.975;entryDx=0;entryDy=0;entryPerimeter=0;" target="pB" value="">
+          <mxGeometry relative="1" x="-0.2624" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="350" />
+              <mxPoint x="164.8" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="zMsk" source="pB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;" target="mB" value="proxy to MSK (IAM)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="zMsk" source="mvpc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#248814;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="mB" value="">
+          <mxGeometry relative="1" x="-0.4593" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="397" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="zR" source="tgw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0798B5;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;" target="iA" value="source route table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="zR" source="iB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0798B5;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;" target="mB" value="2 IAM-auth publish (data)">
+          <mxGeometry relative="1" x="0.6084" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="910" y="160" />
+              <mxPoint x="910" y="520" />
+              <mxPoint x="840" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="zR" source="sg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#536B7D;strokeWidth=1;endArrow=open;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="sObs" value="metrics / logs">
+          <mxGeometry relative="1" x="-0.7502" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1390" y="902.5" />
+              <mxPoint x="1390" y="346" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zVN" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_corporate_data_center;strokeColor=#7C3AED;fillColor=#FBF9FE;strokeWidth=2;dashed=1;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=34;fontStyle=1;fontSize=12;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" value="VENDOR ENVIRONMENT — HOSTING UNCONFIRMED (on-premises, other cloud or AWS)" vertex="1">
+          <mxGeometry height="1010" width="620" x="683" y="-918" as="geometry" />
+        </mxCell>
+        <mxCell id="vcons" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Vendor Kafka consumer&lt;/b&gt;&lt;br&gt;Dedicated consumer group per application, use case and environment&lt;br&gt;Initiates every fetch; bounded batches and backpressure" vertex="1">
+          <mxGeometry height="80" width="520" x="70" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vcons" parent="zVN" style="fillColor=#232F3E;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.traditional_server;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="vCert" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Workload certificate and signing helper (non-AWS clients, Option C)&lt;/b&gt;&lt;br&gt;Calls IAM Roles Anywhere for temporary credentials. Confirm the approved API egress path to the Roles Anywhere and STS endpoints." vertex="1">
+          <mxGeometry height="80" width="520" x="70" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vCert" parent="zVN" style="fillColor=#DD344C;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.certificate_manager;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="vNote" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=10;fontColor=#795C21;align=center;verticalAlign=middle;spacing=6;" value="Hosting unconfirmed. Options A and B need an AWS account and VPC on the vendor side; Option C works from any hosting. Pick ONE per vendor. CloudFront or HTTPS gateways cannot carry Kafka." vertex="1">
+          <mxGeometry height="45" width="520" x="70" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="vGW" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Option C: vendor VPN gateway (any hosting)&lt;/b&gt;&lt;br&gt;IPsec tunnels over the internet, BGP or static routes; non-overlapping CIDR; Direct Connect not assumed" vertex="1">
+          <mxGeometry height="70" width="520" x="70" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vGW" parent="zVN" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.customer_gateway;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="313" as="geometry" />
+        </mxCell>
+        <mxCell id="vA" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2FAF3;strokeColor=#248814;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Option A: MSK managed VPC connection (consumer in AWS only)&lt;/b&gt;&lt;br&gt;Created by the authorized vendor principal against the cluster ARN, same Region; ENIs per AZ" vertex="1">
+          <mxGeometry height="70" width="520" x="70" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vA" parent="zVN" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoints;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="vB" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F2;strokeColor=#EA580C;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;spacingLeft=56;" value="&lt;b&gt;Option B: interface VPC endpoint (AWS VPC required)&lt;/b&gt;&lt;br&gt;Targets the enterprise endpoint service; private DNS or custom zone for the proxy hostname; Region support to confirm" vertex="1">
+          <mxGeometry height="70" width="520" x="70" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="ic_vB" parent="zVN" style="fillColor=#8C4FFF;strokeColor=#ffffff;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoints;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="78" y="473" as="geometry" />
+        </mxCell>
+        <mxCell id="vDNS" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CD2264;strokeWidth=2;fontSize=11;fontColor=#7A1B3D;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Vendor DNS, trust and egress&lt;/b&gt;&lt;br&gt;Resolve bootstrap/broker or proxy names; trust the enterprise CA for the proxy certificate (Option B); egress only to the selected path; no public Kafka path" vertex="1">
+          <mxGeometry height="70" width="520" x="70" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="vEng" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Vendor-owned processing and state (all hosting and options)&lt;/b&gt;&lt;br&gt;Validate and deduplicate (schema, event ID, entity version)&lt;br&gt;Calculate delta against vendor state&lt;br&gt;Synchronize targets idempotently&lt;br&gt;Persist business-applied state&lt;br&gt;Own last successful position: Kafka consumer-group offsets (stored in Kafka) or an&amp;nbsp;&lt;div&gt;external per-partition checkpoint&lt;br&gt;Commit or persist the position only after the agreed durable milestone&lt;/div&gt;" vertex="1">
+          <mxGeometry height="135" width="520" x="70" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="vBnd" parent="zVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=11;fontColor=#795C21;align=left;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Vendor obligations (to confirm)&lt;/b&gt;&lt;br&gt;Kafka client version and auth method; certificate rotation; reconciliation reporting; recovery procedure and replay request process" vertex="1">
+          <mxGeometry height="100" width="520" x="70" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="zVN" source="vcons" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=1.5;endArrow=open;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="vGW" value="3C">
+          <mxGeometry relative="1" x="0.0569" as="geometry">
+            <Array as="points">
+              <mxPoint x="70" y="78" />
+              <mxPoint x="18" y="78" />
+              <mxPoint x="18" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="zVN" source="vcons" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#248814;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="vA" value="3A">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="34" y="95" />
+              <mxPoint x="34" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="zVN" source="vcons" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="vB" value="3B">
+          <mxGeometry relative="1" x="-0.0037" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="115" />
+              <mxPoint x="50" y="482.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="zVN" source="vcons" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0798B5;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="vEng" value="records&amp;nbsp;&lt;div&gt;received&amp;nbsp;&lt;/div&gt;&lt;div&gt;(data)&lt;/div&gt;">
+          <mxGeometry relative="1" x="1" y="33" as="geometry">
+            <mxPoint x="3" y="-14" as="offset" />
+            <Array as="points">
+              <mxPoint x="605" y="95" />
+              <mxPoint x="605" y="702.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="vA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#248814;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="mvpc" value="3A poll via&amp;nbsp;&lt;div&gt;PrivateLink&amp;nbsp;&lt;/div&gt;&lt;div&gt;(vendor-initiated)&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.0714" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="713" y="-480.5" />
+              <mxPoint x="713" y="-91" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="vB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="es" value="3B poll&amp;nbsp;&lt;div&gt;via&amp;nbsp;&lt;/div&gt;&lt;div&gt;PrivateLink&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.7062" y="-2" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="693" y="-418" />
+              <mxPoint x="693" y="-258" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="vGW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=2;endArrow=block;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="vpn" value="3C poll via Site-to-Site VPN">
+          <mxGeometry relative="1" x="-0.4008" as="geometry">
+            <Array as="points">
+              <mxPoint x="653" y="-560.5" />
+              <mxPoint x="653" y="-950" />
+              <mxPoint x="-817" y="-950" />
+              <mxPoint x="-817" y="-633" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="vCert" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#536B7D;strokeWidth=1.5;endArrow=open;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="sCA" value="temporary credentials&amp;nbsp;&lt;div&gt;via Roles Anywhere&amp;nbsp;&lt;/div&gt;&lt;div&gt;endpoint (identity)&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.3939" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="643" y="-728" />
+              <mxPoint x="643" y="-788" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#536B7D;strokeWidth=2;fontSize=11;fontColor=#102A43;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;Legend and flow&lt;/b&gt;&lt;br&gt;Solid teal: event data or publication. Dashed green/orange/purple: vendor-initiated poll path for Option A / B / C. Dashed gray: identity or telemetry.&lt;br&gt;1 Capture and projection: source change reaches integration tasks over the enterprise path.&lt;br&gt;2 Publication: integration producer writes authorized records to retained MSK topics, independent of vendor readiness.&lt;br&gt;3 Poll: vendor consumer fetches over exactly one selected option and commits its own position after durable milestone.&lt;br&gt;Enterprise owns publication correctness, access, schema, retention and recovery contract; vendor owns delta, checkpoint and target sync." vertex="1">
+          <mxGeometry height="110" width="786" x="-797" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="sel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#CA8A04;strokeWidth=2;fontSize=11;fontColor=#795C21;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;Option selection (validate with AWS documentation)&lt;/b&gt;&lt;br&gt;A: consumer in AWS (vendor account and VPC), same Region, Kafka 2.7.1+ clients, vendor creates a managed VPC connection; cluster policy and auth scheme must be enabled.&lt;br&gt;B: consumer reaches an interface VPC endpoint in an AWS VPC when A does not fit (custom domain, proxy). Kafka returns broker addresses to clients, so the proxy or NLB must make every broker address resolvable (per-broker listeners or proxy mapping); extra listeners are needed when brokers are added.&lt;br&gt;C: Site-to-Site VPN via TGW from any hosting (Direct Connect only if a vendor asks for a dedicated line); needs non-overlapping CIDRs and hybrid DNS. For IAM auth outside AWS, IAM Roles Anywhere supplies temporary credentials instead of long-lived keys.&lt;br&gt;Not shown: MSK Connect (supports IAM or no auth only), cross-account relay for Pattern 1, DR Region." vertex="1">
+          <mxGeometry height="110" width="1120" x="13" y="102" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
